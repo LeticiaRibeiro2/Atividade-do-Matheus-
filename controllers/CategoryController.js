@@ -1,9 +1,11 @@
-import Categorias from '../models/categorias.js'
+import CategoryService from '../services/CategoryService.js'
 
-async function index (req, res){
+
+class CategoryController{
+async  index (req, res){
     try{
 
-    const categorias  = await Categorias.getAllCategories();
+    const categorias  = await CategoryService.getAllCategories();
     res.json(categorias);
 }catch (error) {
     console.log(error);
@@ -11,23 +13,23 @@ async function index (req, res){
 }
 }
 
-async function store(req, res){
+async  store(req, res){
     try{
 const categorias = req.body;
 
-await Categorias.createCategories(categorias);
+await CategoryService.createCategories(categorias);
 res.status(201).json({message: "categorias cadastrado com sucesso!"})
     }catch (error) {
         res.status(500).json({error: "Erro ao criar categorias"})
     }
 }
 
-async function update(req, res){
+async  update(req, res){
     try{
     const {id} = req.params;
     const categorias = req.body;
 
-    await Categorias.updateCategories(id, categorias);
+    await CategoryService.updateCategories(id, categorias);
     res.status(201).json({error: "categorias atualizado com sucesso!"})
     }catch (error){
 res.json ({error: "Erro ao atualizar categorias!"})
@@ -37,14 +39,16 @@ res.json ({error: "Erro ao atualizar categorias!"})
 
 
 
-async function destroy(req, res) {
+async  destroy(req, res) {
     try{
         const{id} = req.params;
-        await Categorias.deleteCategories(id)
+
+        await CategoryService.deleteCategories(id)
         res.status(200).json({message: "categorias removido com sucesso!"})
     }catch (error){
         res.json({message: "Erro ao remover categorias!"})
     }
 }
+}
 
-export default{index, store, update, destroy}
+export default new CategoryController()
